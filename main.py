@@ -3,7 +3,7 @@ import json, os
 import urllib.request as R
 U = os.getenv("MAKEFUN_ENV_URL")
 TT = {}; ND = [0]
-INF = 999999; BUD = 18000
+INF = 999999; BUD = 20000
 PS = "(((())))/33/5995;??;CGGCKKKKMMMM"
 def post(p, b):
   with R.urlopen(R.Request(U + p, data=json.dumps(b).encode())) as x:
@@ -60,7 +60,7 @@ def ev(b):
     t += 1
     g = 1 if p in "bB" else -1
     v = ord(PS[i if g > 0 else 31 - i]) - 35
-    s += g * (300 + v // 5) if p.isupper() else g * (100 + v)
+    s += g * (310 + v // 4) if p.isupper() else g * (100 + v)
   if t <= 14: s += s * (14 - t) // 20
   return s
 def sr(b, s, d, a, z, q, ply):
@@ -106,7 +106,7 @@ def choose(pos, L):
   w = pos.split()
   b, s, q = list(w[0]), w[1], int(w[2])
   if len(L) == 1: return L[0]
-  if len(TT) > 200000: TT.clear()
+  if len(TT) > 1000000: TT.clear()
   ND[0] = 0
   o = "w" if s == "b" else "b"
   cand = []
